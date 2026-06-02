@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>IT Asset & IP Inventory</title>
+<style>
+body {font-family: Arial; margin: 30px;}
+input, select {padding:8px; margin:4px; width:220px;}
+table {border-collapse: collapse; width:100%; margin-top:20px;}
+th, td {border:1px solid #ccc; padding:8px;}
+button {padding:10px;}
+</style>
+</head>
+<body>
+
+<h2>IT Device / IP Inventory</h2>
+
+<form method="POST" action="/add">
+
+<input name="device_name" placeholder="Device Name" required>
+
+<select name="category">
+<option>Computer</option>
+<option>Machine</option>
+<option>CCTV</option>
+<option>Punching Machine</option>
+<option>Router</option>
+<option>Switch</option>
+<option>Printer</option>
+<option>Other</option>
+</select>
+
+<input name="ip_address" placeholder="IP Address">
+<input name="mac_address" placeholder="MAC Address">
+<input name="department" placeholder="Department">
+<input name="location" placeholder="Location">
+<input name="vendor" placeholder="Vendor">
+<input name="serial_number" placeholder="Serial Number">
+<input name="remarks" placeholder="Remarks">
+
+<button>Add Device</button>
+
+</form>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Category</th>
+<th>IP</th>
+<th>MAC</th>
+<th>Dept</th>
+<th>Location</th>
+<th>Vendor</th>
+<th>Serial</th>
+<th>Remarks</th>
+<th>Action</th>
+</tr>
+
+{% for d in devices %}
+<tr>
+<td>{{d[0]}}</td>
+<td>{{d[1]}}</td>
+<td>{{d[2]}}</td>
+<td>{{d[3]}}</td>
+<td>{{d[4]}}</td>
+<td>{{d[5]}}</td>
+<td>{{d[6]}}</td>
+<td>{{d[7]}}</td>
+<td>{{d[8]}}</td>
+<td>{{d[9]}}</td>
+<td><a href="/delete/{{d[0]}}">Delete</a></td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
